@@ -1,0 +1,61 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# Debug / logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+pnpm-debug.log*
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# IDE / tooling
+.idea/
+*.swp
+*.swo
+
+# Local env files — keep `.env.example` committed if you add one
+.env
+.env*.local
+
+# TypeScript
+*.tsbuildinfo
+
+# Certificates / keys (often used for signing or dev HTTPS)
+*.pem
+
+# Example / scaffolding
+app-example
+
+# Generated native folders (prebuild creates these when needed)
+/ios
+/android
+
+# Deploy (Vercel CLI link state)
+.vercel/
+
