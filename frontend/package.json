@@ -8,7 +8,8 @@
     "android": "node ./node_modules/expo/bin/cli run:android",
     "ios": "node ./node_modules/expo/bin/cli run:ios",
     "web": "node ./node_modules/expo/bin/cli start --web",
-    "lint": "node ./node_modules/expo/bin/cli lint"
+    "lint": "node ./node_modules/expo/bin/cli lint",
+    "build": "npx expo export --platform web"
   },
   "dependencies": {
     "@ant-design/icons-react-native": "^2.3.2",

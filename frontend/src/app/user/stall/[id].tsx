@@ -69,14 +69,20 @@ export default function UserStallDetails() {
 
   const fetchAll = useCallback(async () => {
     if (!stallId) return;
-    const [stallRes, mealsRes, unreadRes] = await Promise.all([
+    const [stallRes, mealsRes] = await Promise.all([
       api.get(`/stalls/${stallId}`),
       api.get(`/meals/stall/${stallId}`),
-      api.get(`/support-tickets/unread-count/user/${stallId}`),
     ]);
     setStall(stallRes.data);
     setMeals(Array.isArray(mealsRes.data) ? mealsRes.data : []);
-    setUnreadTickets(unreadRes.data.count);
+
+    try {
+      const unreadRes = await api.get(`/support-tickets/unread-count/user/${stallId}`);
+      setUnreadTickets(unreadRes.data?.count || 0);
+    } catch (err) {
+      console.warn('Failed to fetch unread support tickets:', err);
+      setUnreadTickets(0);
+    }
   }, [stallId]);
 
   useEffect(() => {

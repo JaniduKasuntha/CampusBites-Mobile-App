@@ -5,7 +5,7 @@ WMT Assignment
 
 ## 🔗 Github Repository Link
 
-[Click here to view Repository](https://github.com/Parami2003-04-13/wmt_assignment)
+[Click here to view Repository](https://github.com/JaniduKasuntha/CampusBites-Mobile-App)
 
 ## Team Details - Y2-S2-WD-AI-01-02-G11
 

@@ -60,6 +60,28 @@ api.interceptors.request.use(async (config) => {
   return config;
 });
 
+api.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    if (error.response && error.response.status === 401) {
+      await clearAuthStorage();
+      if (Platform.OS === 'web') {
+        if (typeof window !== 'undefined') {
+          window.location.href = '/login';
+        }
+      } else {
+        try {
+          const { router } = require('expo-router');
+          router.replace('/login');
+        } catch (e) {
+          console.error('Failed to redirect to login:', e);
+        }
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
 export const setAuthToken = async (token: string | null) => {
   if (token) {
     api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
